@@ -95,7 +95,7 @@ export default function Home() {
       <section className="hero"><div><div className="eyebrow">YOUR AI-POWERED WORKSPACE</div><h1>Thread & Tone — AI Fashion Stylist</h1><p className="muted">A personal styling studio for thoughtful outfits, colour combinations and everyday confidence.</p></div><div style={{fontSize:64}}>#f4e8e8_ICON</div></section>
       <div className="tabs">{["Outfit ideas","Occasion styling","Colour matching","Style advice"].map(t=><button key={t} className={"tab "+(tab===t?"active":"")} onClick={()=>{setTab(t);setResult("");}}>{t}</button>)}</div>
       <section className="card">
-        <div className="eyebrow">AI WORKSPACE</div><h2>{Create an outfit}</h2><p className="muted">Tell the stylist what you are dressing for, what pieces you own, your preferred colours and your comfort requirements. You can also request a capsule wardrobe or packing list.</p>
+        <div className="eyebrow">AI WORKSPACE</div><h2>Create an outfit</h2><p className="muted">Tell the stylist what you are dressing for, what pieces you own, your preferred colours and your comfort requirements. You can also request a capsule wardrobe or packing list.</p>
         <label className="label">Describe what you need</label>
         <textarea className="field" rows={4} value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Write your request here…"/>
         <label className="label">Additional details (optional)</label>
