@@ -93,7 +93,7 @@ export default function Home() {
     <header className="topbar"><div className="brand">THREAD & TONE<span>.</span></div><div className="row"><span className="muted">{session.user.email}</span><button className="btn secondary" onClick={()=>supabase.auth.signOut()}>Sign out</button></div></header>
     <div className="main">
       <section className="hero"><div><div className="eyebrow">YOUR AI-POWERED WORKSPACE</div><h1>Thread & Tone — AI Fashion Stylist</h1><p className="muted">A personal styling studio for thoughtful outfits, colour combinations and everyday confidence.</p></div><div style={{fontSize:64}}>#f4e8e8_ICON</div></section>
-      <div className="tabs">{{["Outfit ideas","Occasion styling","Colour matching","Style advice"].map(t=><button key={t} className={"tab "+(tab===t?"active":"")} onClick={()=>{setTab(t);setResult("");}}>{t}</button>)}}</div>
+      <div className="tabs">{["Outfit ideas","Occasion styling","Colour matching","Style advice"].map(t=><button key={t} className={"tab "+(tab===t?"active":"")} onClick={()=>{setTab(t);setResult("");}}>{t}</button>)}}</div>
       <section className="card">
         <div className="eyebrow">AI WORKSPACE</div><h2>{Create an outfit}</h2><p className="muted">Tell the stylist what you are dressing for, what pieces you own, your preferred colours and your comfort requirements. You can also request a capsule wardrobe or packing list.</p>
         <label className="label">Describe what you need</label>
