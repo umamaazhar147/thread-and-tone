@@ -34,8 +34,15 @@ export default function Home() {
 
   async function authenticate() {
     setBusy(true); setMessage("");
-    const action = mode === "signup" ? supabase.auth.signUp({email,password}) : supabase.auth.signInWithPassword({email,password});
-    const {data,error} = await action;
+const action = mode === "signup"
+  ? supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: "https://thread-and-tone-xi.vercel.app/"
+      }
+    })
+  : supabase.auth.signInWithPassword({email,password});    const {data,error} = await action;
     if (error) setMessage(error.message);
     else if (mode === "signup" && !data.session) setMessage("Check your email to confirm your account, then sign in.");
     else setSession(data.session);
